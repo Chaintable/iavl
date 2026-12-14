@@ -771,6 +771,10 @@ func (ndb *nodeDB) GetRoot(version int64) ([]byte, error) {
 	if isReferenceToRoot(val) { // point to the prev root
 		return append(val[1:], 0, 0, 0, 1), nil
 	}
+	// A reference to any node, as written since v1.2.0.
+	if len(val) == nodeKeyFormat.Length() && val[0] == nodeKeyFormat.Prefix()[0] {
+		return val[1:], nil
+	}
 
 	return rootKey, nil
 }
